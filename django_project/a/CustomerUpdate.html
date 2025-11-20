@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>得意先更新 | 管理システム</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 { margin-bottom: 20px; }
+    .form-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 360px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .search { background-color: #2563eb; color: white; }
+    .update { background-color: #10b981; color: white; display: none; }
+    .cancel { background-color: white; color: #2563eb; border: 2px solid #2563eb; display: none; }
+    .menu { background-color: #10b981; color: white; margin-top: 15px; }
+    .logout { background-color: white; color: #ef4444; border: 2px solid #ef4444; margin-top: 5px; }
+    .error { color: red; font-size: 14px; margin-top: 10px; display: none; }
+    .customer-info {
+      background-color: #f1f5f9;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 10px;
+      text-align: left;
+      display: none;
+    }
+    .customer-info label {
+      display: block;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .customer-info input {
+      width: 100%;
+      padding: 6px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h1>得意先更新</h1>
+    <input type="text" id="customerCode" placeholder="得意先コード（6桁）" maxlength="6">
+    <p id="errorMessage" class="error">該当する得意先コードは存在しません。</p>
+    <button class="button search" onclick="searchCustomer()">検索</button>
+
+    <div id="customerInfo" class="customer-info">
+      <label>得意先コード</label>
+      <input type="text" id="infoCode" disabled>
+      <label>得意先名</label>
+      <input type="text" id="infoName">
+      <label>電話番号</label>
+      <input type="text" id="infoTel">
+      <label>郵便番号</label>
+      <input type="text" id="infoZip">
+      <label>住所</label>
+      <input type="text" id="infoAddress">
+    </div>
+
+    <button id="updateBtn" class="button update" onclick="updateCustomer()">更新</button>
+    <button id="cancelBtn" class="button cancel" onclick="resetForm()">キャンセル</button>
+
+    <button class="button menu" onclick="goTo('CustomerManagementMenu.html')">得意先管理メニューに戻る</button>
+    <button class="button logout" onclick="logout()">ログアウト</button>
+  </div>
+
+  <script>
+    function searchCustomer() {
+      const code = document.getElementById('customerCode').value.trim();
+      const infoBox = document.getElementById('customerInfo');
+      const error = document.getElementById('errorMessage');
+      const updateBtn = document.getElementById('updateBtn');
+      const cancelBtn = document.getElementById('cancelBtn');
+
+      const correctCode = '123456'; // ダミーデータ
+
+      if (code.length !== 6 || code !== correctCode) {
+        error.style.display = 'block';
+        infoBox.style.display = 'none';
+        updateBtn.style.display = 'none';
+        cancelBtn.style.display = 'none';
+        return;
+      }
+
+      error.style.display = 'none';
+      infoBox.style.display = 'block';
+      updateBtn.style.display = 'block';
+      cancelBtn.style.display = 'block';
+
+      // ダミーデータ表示
+      document.getElementById('infoCode').value = code;
+      document.getElementById('infoName').value = '株式会社サンプル';
+      document.getElementById('infoTel').value = '03-1234-5678';
+      document.getElementById('infoZip').value = '100-0001';
+      document.getElementById('infoAddress').value = '東京都千代田区千代田1-1';
+    }
+
+    function updateCustomer() {
+      alert('更新が完了しました。');
+      resetForm();
+    }
+
+    function resetForm() {
+      document.getElementById('customerCode').value = '';
+      document.getElementById('customerInfo').style.display = 'none';
+      document.getElementById('updateBtn').style.display = 'none';
+      document.getElementById('cancelBtn').style.display = 'none';
+      document.getElementById('errorMessage').style.display = 'none';
+    }
+
+    function goTo(page) {
+      alert(page + ' に移動（仮）');
+      // location.href = page;
+    }
+
+    function logout() {
+      if (confirm('ログアウトしますか？')) {
+        location.href = 'Login.html';
+      }
+    }
+  </script>
+</body>
+</html>

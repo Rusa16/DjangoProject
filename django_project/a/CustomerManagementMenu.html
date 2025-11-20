@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>得意先管理メニュー | 管理システム</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+    .button {
+      display: block;
+      width: 240px;
+      padding: 12px 0;
+      margin: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .list { background-color: #2563eb; color: white; }
+    .search { background-color: #10b981; color: white; }
+    .register { background-color: #f59e0b; color: white; }
+    .delete { background-color: #ef4444; color: white; }
+    .update { background-color: #8b5cf6; color: white; }
+    .menu { background-color: white; color: #2563eb; border: 2px solid #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>得意先管理メニュー</h1>
+
+  <button class="button list" onclick="goTo('CustomerList.html')">得意先一覧</button>
+  <button class="button search" onclick="goTo('CustomerSearch.html')">得意先検索</button>
+  <button class="button register" onclick="goTo('CustomerRegister.html')">得意先登録</button>
+  <button class="button delete" onclick="goTo('CustomerDelete.html')">得意先削除</button>
+  <button class="button update" onclick="goTo('CustomerUpdate.html')">得意先更新</button>
+  <button class="button menu" onclick="goTo('MainMenu.html')">管理メニューに戻る</button>
+
+  <script>
+    function goTo(page) {
+      alert(page + ' に移動（仮）');
+      // 実際の遷移: location.href = page;
+    }
+  </script>
+</body>
+</html>

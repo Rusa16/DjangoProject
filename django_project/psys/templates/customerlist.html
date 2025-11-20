@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>得意先一覧</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        /* サイドメニュー */
+        .sidebar {
+            width: 180px;
+            background-color: #e6e6e6;
+            padding: 20px;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .sidebar button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            border: 1px solid #999;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        /* メイン画面 */
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #0099cc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        table th, table td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        table th {
+            background-color: #e0f7ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <button id="CustomerManagementMenuButton" onclick="location.href='/menu/'">
+        得意先管理メニュー
+    </button>
+
+    <button id="logoutButton" onclick="location.href='/logout/'">
+        ログアウト
+    </button>
+</div>
+
+<div class="main">
+    <h1>管理システム　―　得意先一覧</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>得意先コード</th>
+                <th>得意先名</th>
+                <th>電話番号</th>
+                <th>郵便番号</th>
+                <th>住所</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer.customer_code }}</td>
+<td>{{ customer.customer_name }}</td>
+<td>{{ customer.customer_telno }}</td>
+<td>{{ customer.customer_postalcode }}</td>
+<td>{{ customer.customer_address }}</td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

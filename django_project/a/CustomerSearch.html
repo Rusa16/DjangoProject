@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>得意先検索 | 管理システム</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .form-box {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .search { background-color: #2563eb; color: white; }
+    .back { background-color: white; color: #2563eb; border: 2px solid #2563eb; display: none; }
+    .menu { background-color: #10b981; color: white; }
+    .logout { background-color: white; color: #ef4444; border: 2px solid #ef4444; }
+    .error { color: red; font-size: 14px; margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h1>得意先検索</h1>
+    <input type="text" id="customerCode" placeholder="得意先コード（6桁）" maxlength="6">
+    <p id="errorMessage" class="error">該当する得意先コードは存在しません。</p>
+    <button class="button search" onclick="searchCustomer()">検索</button>
+    <button class="button back" id="backButton" onclick="resetForm()">戻る</button>
+    <button class="button menu" onclick="goTo('CustomerManagementMenu.html')">得意先管理メニュー</button>
+    <button class="button logout" onclick="logout()">ログアウト</button>
+  </div>
+
+  <script>
+    function searchCustomer() {
+      const code = document.getElementById('customerCode').value.trim();
+      const error = document.getElementById('errorMessage');
+      const backBtn = document.getElementById('backButton');
+
+      // ダミーの正しい得意先コード
+      const correctCode = '123456';
+
+      if (code.length !== 6 || code !== correctCode) {
+        error.style.display = 'block';
+        backBtn.style.display = 'block';
+      } else {
+        error.style.display = 'none';
+        backBtn.style.display = 'none';
+        alert('得意先コード ' + code + ' の情報を表示（仮）');
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('customerCode').value = '';
+      document.getElementById('errorMessage').style.display = 'none';
+      document.getElementById('backButton').style.display = 'none';
+    }
+
+    function goTo(page) {
+      alert(page + ' に移動（仮）');
+      // location.href = page;
+    }
+
+    function logout() {
+      if (confirm('ログアウトしますか？')) {
+        location.href = 'Login.html';
+      }
+    }
+  </script>
+</body>
+</html>

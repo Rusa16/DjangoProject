@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>メインメニュー | 管理システム</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+    .button {
+      display: block;
+      width: 220px;
+      padding: 12px 0;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .customer-manage {
+      background-color: #2563eb;
+      color: white;
+    }
+    .customer-summary {
+      background-color: #10b981;
+      color: white;
+    }
+    .logout {
+      background-color: white;
+      color: #ef4444;
+      border: 2px solid #ef4444;
+    }
+  </style>
+</head>
+<body>
+  <h1>メインメニュー</h1>
+  <button class="button customer-manage" onclick="openCustomerManage()">得意先管理</button>
+  <button class="button customer-summary" onclick="openCustomerSummary()">得意先集計</button>
+  <button class="button logout" onclick="logout()">ログアウト</button>
+
+  <script>
+    function openCustomerManage() {
+      alert('得意先管理ページへ移動（仮）');
+      // location.href = 'CustomerManage.html';
+    }
+
+    function openCustomerSummary() {
+      alert('得意先集計ページへ移動（仮）');
+      // location.href = 'CustomerSummary.html';
+    }
+
+    function logout() {
+      if (confirm('ログアウトしますか？')) {
+        location.href = 'Login.html';
+      }
+    }
+  </script>
+</body>
+</html>
